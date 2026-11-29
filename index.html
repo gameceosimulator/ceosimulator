@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>CEO Simulator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" aria-label="Dunia isometrik. Geser untuk bergerak, cubit atau gulir untuk memperbesar, ketuk karakter atau gedung."></canvas>
+<div id="hud">
+  <header id="top">
+    <button type="button" id="brand" data-act="nav" data-arg="perusahaan"><span id="hLogo"></span><span class="t"><b id="hCompany">Perusahaan</b><span class="lv"><em id="hLevel">LV 1</em><i class="exp"><i id="hExp"></i></i></span></span></button>
+    <div class="when"><span id="hDate"></span><b id="hClock"></b></div>
+    <button type="button" id="bell" data-act="nav" data-arg="notif" aria-label="Notifikasi">🔔<em class="count" id="count-notif" hidden></em></button>
+    <div class="wallet">
+      <button type="button" class="cash" data-act="open" data-arg="keuangan" aria-label="Kas"><span>Kas</span><b id="hCash">Rp 0</b></button>
+      <button type="button" class="gem" data-act="open" data-arg="toko" aria-label="CEO Gems"><span>💎</span><b id="hGems">0</b></button>
+    </div>
+    <button type="button" class="kpis" data-act="nav" data-arg="dasbor" aria-label="Indikator perusahaan">
+      <span><small>Nilai</small><b id="hValue">-</b></span><span><small>Pendapatan 30h</small><b id="hRev">-</b></span><span><small>Laba 30h</small><b id="hProfit">-</b></span>
+      <span><small>Karyawan</small><b id="hStaff">-</b></span><span><small>Pangsa pasar</small><b id="hShare">-</b></span><span><small>Reputasi</small><b id="hRep">-</b></span>
+    </button>
+  </header>
+  <div id="toolbar">
+    <div class="speed" role="group" aria-label="Kecepatan waktu"><button type="button" data-act="speed" data-arg="0" aria-label="Jeda">⏸</button><button type="button" data-act="speed" data-arg="1">1×</button><button type="button" data-act="speed" data-arg="3">3×</button><button type="button" data-act="speed" data-arg="8">8×</button></div>
+    <button type="button" class="pill" id="hScene" data-act="scene">🏙️ Kota</button>
+  </div>
+  <button type="button" id="banner" hidden></button>
+  <div id="hPaused" hidden>⏸ Waktu berhenti</div>
+  <div id="mapdock">
+    <div id="floors" hidden></div>
+    <div id="mapctl"><button type="button" data-act="zoom" data-arg="out" aria-label="Perkecil">－</button><button type="button" data-act="fit" aria-label="Pusatkan">◎</button><button type="button" data-act="zoom" data-arg="in" aria-label="Perbesar">＋</button></div>
+  </div>
+  <nav id="bottom" aria-label="Navigasi utama"></nav>
+</div>
+<div id="scrim" hidden></div>
+<section id="sheet" hidden aria-labelledby="sheetTitle">
+  <div class="shead"><button type="button" id="sheetBack" aria-label="Kembali" hidden>‹</button><h2 id="sheetTitle">Panel</h2><button type="button" id="sheetClose" aria-label="Tutup">✕</button></div>
+  <div id="sheetBody"></div>
+</section>
+<div id="start" hidden></div>
+<div id="dialog" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="boot"><p>Menyiapkan perusahaan…</p></div>
+<noscript><p style="position:fixed;inset:0;background:#fff;padding:24px;z-index:99">Game ini membutuhkan JavaScript.</p></noscript>
+<!--scripts-->
+<script src="js/core/util.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/systems/office.js"></script>
+<script src="js/systems/people.js"></script>
+<script src="js/systems/finance.js"></script>
+<script src="js/systems/company.js"></script>
+<script src="js/render/iso.js"></script>
+<script src="js/render/chara.js"></script>
+<script src="js/render/renderer.js"></script>
+<script src="js/render/interior.js"></script>
+<script src="js/render/cityview.js"></script>
+<script src="js/ui/core.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/ui/panels-team.js"></script>
+<script src="js/ui/panels-office.js"></script>
+<script src="js/ui/panels-biz.js"></script>
+<script src="js/ui/panels-system.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
